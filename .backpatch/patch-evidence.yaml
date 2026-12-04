@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.1.29.1-backpatch-00001
+baseline: v3.1.29+backpatch.baseline
+fixes:
+  - cve: CVE-2026-113730
+    upstream_fix_url: https://github.com/orphan-oss/ognl/commit/f4c17f794754d516ea799c36ed8524d1b7fb98e2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-113730
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-ognl/commit/276e271
+    basis: backport
+    artifacts:
+      - ognl:ognl
+    note: New in this release; ported onto 3.1.29; fixed at 3.1.29.1-backpatch-00001 (backpatch-ognl@276e271).
+tests:
+  commit: 276e27104797969d0105824a9b9efd180f52ab71
+  command: mvn -B -T1 -Dmaven.javadoc.skip=true -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382 (Zulu) for Maven and the tests, Apache Maven 3.9.16; main and test classes compiled by Zulu 7u352's javac (javac 1.7.0_352)
+  report: ognl-3.1.29.1-backpatch-00001-tests.zip
+  report_sha256: e102479929f44752c62ca3fd42762329ded0fcbd6cd79c66fd88d47608e9dc55
+  result: pass
+  note: 914 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
